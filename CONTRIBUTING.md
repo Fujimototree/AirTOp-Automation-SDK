@@ -1,6 +1,6 @@
 # AirTOp Automation SDK 贡献指南
 
-欢迎提交 [Issue](https://github.com/Fujimototree/AirTOp-MCP/issues/new/choose) 或 Pull Request。中文和英文均可。只要能给出一个可复现的例子，就能帮上忙。
+欢迎提交 [Issue](https://github.com/Fujimototree/AirTOp-Automation-SDK/issues/new/choose) 或 Pull Request。中文和英文均可。只要能给出一个可复现的例子，就能帮上忙。
 
 ## 可以从这里开始
 

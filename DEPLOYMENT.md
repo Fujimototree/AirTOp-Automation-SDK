@@ -4,10 +4,10 @@ Python SDK、stdio MCP 和 Skill 可单独使用。另一台 Windows 电脑需�
 
 ## 在另一台电脑安装
 
-把源文件包解压到工作盘，例如 `E:\AirTOp-MCP`。以下命令中的软件和 Java 路径应替换为那台电脑的真实路径；不要复制本机 `config.local.json`。
+把源文件包解压到工作盘，例如 `E:\AirTOp-Automation-SDK`。以下命令中的软件和 Java 路径应替换为那台电脑的真实路径；不要复制本机 `config.local.json`。
 
 ```powershell
-# 在克隆或解压后的 AirTOp-MCP 目录运行；Python 必须已经安装。
+# 在克隆或解压后的 AirTOp-Automation-SDK 目录运行；Python 必须已经安装。
 .\setup.ps1 -PythonExecutable 'E:\Python312\python.exe'
 
 # --prepare-runtime 只在新的任务运行目录复制现有安装；不修改原软件。
