@@ -1,4 +1,4 @@
-"""Configure, diagnose and package a local AirTOp MCP deployment."""
+"""Configure, diagnose and package an AirTOp Automation SDK workspace."""
 from pathlib import Path
 import argparse
 import json

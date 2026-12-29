@@ -1,17 +1,17 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "airtop-mcp",
-  "version": "0.3.0",
-  "description": "Local AirTOp modeling, traffic scenario runs and evidence-based evaluation, with a relocatable Windows setup.",
+  "version": "0.3.1",
+  "description": "AirTOp Automation SDK with optional MCP and guided modeling workflows.",
   "author": {
     "name": "Local AirTOp workflow"
   },
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "AirTOp 建模与流量实验",
-        "shortDescription": "机场空域分步建模、航图复核与仿真实验",
-        "longDescription": "Build study airports, airspace and normal approach networks, preview and apply traffic inputs, run serial demand scenarios and compare observed events on AirTOp B5. Inspect B54 schemas and perform supported offline edits. Includes a guided workflow for a single runway direction, with separate checkpoints for procedures, traffic, simulation and reporting.",
+        "displayName": "AirTOp Automation SDK",
+        "shortDescription": "机场、空域、航班计划和仿真实验",
+        "longDescription": "Use Python or MCP to edit project copies, inspect procedure networks, configure reports and evaluate AirTOp simulations. Includes an adaptable modeling skill.",
         "capabilities": [],
         "defaultPrompt": "检查我的 AirTOp 环境和项目，根据我给出的机场与航班资料建模，验证进近接续并比较不同流量下的实际起降。"
       }

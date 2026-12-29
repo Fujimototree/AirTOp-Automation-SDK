@@ -1,8 +1,8 @@
 # Traffic, experiments and evidence-based evaluation
 
-Use the [experiment workflow](course-experiment.md) for staged imports, runs
-and reporting. Keep AirportStatus delay metrics separate from differences
-between scheduled and observed event times.
+For guided PART 4 requests, first identify the requested stopping point in
+[the course experiment workflow](course-experiment.md). Its AirportStatus
+delay charts and this evaluator's schedule deviations measure different things.
 
 ## Bind traffic to the actual model
 
@@ -13,7 +13,7 @@ Departures, arrivals and enroute flights have different required bindings; use
 the contract and returned blockers.
 
 Times are AirTOp simulation `day HH:MM:SS`, not calendar or local timezone times.
-`start_time` means scheduled departure/entry and never implies a takeoff/touchdown
+`start_time` means scheduled departure/entry by default, or the arrival clock with explicit `reference_time: Arrival`. It never implies a takeoff/touchdown
 target. Preserve day crossings and select a suitable simulation window.
 
 For regular demand, `generate_traffic_schedule(pattern)` expands explicit flight
@@ -26,8 +26,7 @@ supplied traffic with an interval pattern without justification.
 Use `plan_traffic_import`, review counts, references and targets, then
 `apply_traffic_plan`. Merge adds flights and rejects conflicting callsigns or
 already-used registrations; it is not silent upsert. Replace replaces FlightPlan
-rows while retaining Aircraft objects and other references. Linked aircraft
-rotations/chained schedules are not a typed compiler capability.
+rows while retaining Aircraft objects and other references. Set `allow_rotations` to true for time-ordered, alternating arrivals and departures at one station with a consistent type. Use `reference_time: Arrival` with the scheduled arrival clock. Check turnaround feasibility separately.
 
 Optional evaluation_targets.takeoff_time/touchdown_time are explicit comparison
 baselines retained with the applied plan. They are not operational clearances or

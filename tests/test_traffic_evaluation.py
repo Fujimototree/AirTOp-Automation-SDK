@@ -73,6 +73,20 @@ class TrafficEvaluationTests(unittest.TestCase):
     def schedule(self, flights=None, mode="replace"):
         return {"schema_version": "1.0", "mode": mode, "flights": flights or [self.flight()]}
 
+    def test_space_separated_profiles_and_arrival_rotations(self):
+        self.write_table("AircraftType",[{"Name":"A330(SHORT)","LinkedNames":"A332(SHORT) A333(SHORT)"}])
+        arrival = dict(self.flight("arrival","A1"), reference_time="Arrival",aircraft_type="A333")
+        departure = dict(self.flight("departure","D1"),start_time="1 03:50:00",aircraft_type="A333")
+        plan = self.schedule([arrival,departure])
+        plan["allow_rotations"] = True
+        preview = self.traffic.plan("unit-test",plan)
+        self.traffic.apply("unit-test",preview["plan"]["plan_id"])
+        flight = Table(self.job/"data/FlightPlan.csv")
+        saved = dict(zip(flight.columns,flight.find("Callsign","A1")[0]))
+        self.assertEqual((saved["ReferenceTime"],saved["ArrivalTime"],saved["DepartureTime"]),("Arrival","1 03:15:00",""))
+        self.assertEqual(len(Table(self.job/"data/Aircraft.csv").find("Registration","NEWREG")),1)
+
+
     def test_shipped_aircraft_type_suffix_and_linked_code_resolve_by_haul(self):
         self.write_table("AircraftType", [{"Name": "A320(SHORT)", "LinkedNames": "EA32(SHORT)"}, {"Name": "A320(LONG)", "LinkedNames": "EA32(LONG)"}])
         short = self.traffic.plan("unit-test", self.schedule())

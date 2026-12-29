@@ -45,18 +45,18 @@ class ChartTests(unittest.TestCase):
                 effective_date(invalid)
 
     def test_mixed_precisions(self):
-        self.assertAlmostEqual(coordinate("N28¡ã06.0'E119¡ã33.6'")["lon"],119.56)
-        self.assertAlmostEqual(coordinate("N25°55'13.4\"E119°39'19.1\"")["lat"],25+55/60+13.4/3600)
+        self.assertAlmostEqual(coordinate("N14¡ã06.0'E101¡ã33.6'")["lon"],101.56)
+        self.assertAlmostEqual(coordinate("N13°55'13.4\"E101°39'19.1\"")["lat"],13+55/60+13.4/3600)
         with self.assertRaises(ValueError):
-            coordinate("N28°60.0'E119°33.6'")
+            coordinate("N28°60.0'E101°33.6'")
 
     def test_two_columns_and_watermark(self):
-        w = [(34,45,46,51,"FZ108"),(151,45,171,51,"QO"),(180,45,256,51,"N26°32.6'E117°59.1'"),
-             (51,47,61,52,"使用"),(58,45,120,51,"N25°54'15\"E119°45'09\"")]
-        self.assertAlmostEqual(read_fixes(w)["QO"]["location"]["lat"],26+32.6/60)
+        w = [(34,45,46,51,"PT101"),(151,45,171,51,"XY"),(180,45,256,51,"N12°32.6'E100°59.1'"),
+             (51,47,61,52,"使用"),(58,45,120,51,"N13°54'15\"E101°45'09\"")]
+        self.assertAlmostEqual(read_fixes(w)["XY"]["location"]["lat"],12+32.6/60)
 
     def test_two_line_label(self):
-        self.assertEqual(summaries([(341,681,366,688,"QO-81D"),(379,685,445,690,"AVKUX-FQG-FZ111-QO")])["QO-81D"][1],"FQG")
+        self.assertEqual(summaries([(341,681,366,688,"XY-81D"),(379,685,445,690,"START-MID-PT102-XY")])["XY-81D"][1],"MID")
 
     def test_extra_branch_and_off_track_aux(self):
         legs = [dict(id="A",fix_ids=["A","X","B"],runway_id=None,successors=[{"leg_id":"F"},{"leg_id":"T"}]),
@@ -94,6 +94,6 @@ class ChartTests(unittest.TestCase):
     def test_overrides_require_reason(self):
         schema=NETWORK_SCHEMA["properties"]["legs"]["items"]["properties"]["point_overrides"]
         with self.assertRaises(ValueError):
-            validate(schema,{"FZ108":{"min_altitude_m":2700}})
-        validate(schema,{"FZ108":dict(min_altitude_m=2700,max_altitude_m=3300,nominal_altitude_m=2700,
-                                      min_ias_kt=210,max_ias_kt=240,note="PON only")})
+            validate(schema,{"PT101":{"min_altitude_m":2700}})
+        validate(schema,{"PT101":dict(min_altitude_m=2700,max_altitude_m=3300,nominal_altitude_m=2700,
+                                      min_ias_kt=210,max_ias_kt=240,note="branch A only")})

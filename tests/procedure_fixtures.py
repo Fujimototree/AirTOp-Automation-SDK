@@ -1,4 +1,4 @@
-"""Synthetic fixtures: no airport identifiers or facts from the ZSNJ examination."""
+"""Synthetic procedure fixtures for offline tests."""
 def draft(source_id, prefix="SYN", a=None, b=None):
     a=a or {"lat":47.833333333,"lon":123.666666667,"datum":"WGS84","origin":"synthetic"}
     b=b or {"lat":47.333333333,"lon":123.866666667,"datum":"WGS84","origin":"synthetic"}

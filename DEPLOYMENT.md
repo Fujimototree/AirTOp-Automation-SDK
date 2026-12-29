@@ -1,6 +1,6 @@
-# AirTOp MCP 跨电脑部署
+# AirTOp Automation SDK 部署
 
-本包提供本地 stdio MCP。另一台 Windows 电脑需要自己的可正常使用的 AirTOp 安装、相应模块与授权环境、64 位 Java 8，以及 Python 3.12 或兼容运行环境。包中不包含 AirTOp、授权文件、Java、Python 或历史实验。B5 适配的精确版本为 2.3.29B5；B54 为 2.3.29B54，目前只做离线支持。
+Python SDK、stdio MCP 和 Skill 可单独使用。另一台 Windows 电脑需要自己的可正常使用的 AirTOp 安装、相应模块与授权环境、64 位 Java 8，以及 Python 3.12 或兼容运行环境。包中不包含 AirTOp、授权文件、Java、Python 或历史实验。B5 适配的精确版本为 2.3.29B5；B54 为 2.3.29B54，目前只做离线支持。
 
 ## 在另一台电脑安装
 
@@ -48,14 +48,22 @@ doctor 只读取精确 release、默认表头和 Java `-version`，检查隔离�
 
 新电脑首先完成工具发现、独立样本项目创建、受支持的建模／流量写入、真实仿真和结果核对，再确认可用范围。不能拿本机的通过记录代替第二台电脑验收。
 
-## 加载技能
+## 加载对话技能
 
-将客户端的技能目录指向 [skills/airtop-automation](skills/airtop-automation/SKILL.md)，保留相邻的 `references/`。仅配置 stdio 不会自动加载技能。客户端没有技能发现机制时，在工作区指引中指定 `skills/airtop-automation/SKILL.md` 为 AirTOp 任务入口。
+源码包中的 [airtop-automation](skills/airtop-automation/SKILL.md) 和同目录的 `references` 一起使用。支持加载本地技能的客户端可指向该目录。只接入 stdio 的客户端可把下面这条约定写入对应工作区的指引，路径按实际解压位置解析。
+
+> AirTOp 任务先读包内 skills/airtop-automation/SKILL.md。按课件建模时读 references/terminal-airspace.md，按当前步骤选读对应的接口或实验说明。沿用用户已验收的阶段，停在用户指定的对象。
+
+技能提供操作顺序和核对方法。工具连接、工程访问及运行环境仍按上文配置。
+
+## Python 与扩展
+
+在解压目录中，执行 `python -m pip install .` 安装仅含核心依赖的 Python 包。开发时可用 `python -m pip install -e ".[mcp,charts,excel]"`。MCP 命令行入口为 `airtop-mcp --config <配置文件>`，原有 server.py、bootstrap.py 和配置路径继续可用。wheel 包含 SDK 和可选的 MCP 适配器。使用 Skill、旧版模块入口、示例和测试时取完整源文件包。
 
 ## 发布源文件包
 
 ```powershell
-.\.venv\Scripts\python.exe .\bootstrap.py package --output 'E:\AirTOp_MCP\dist\airtop-mcp-source.zip'
+.\.venv\Scripts\python.exe .\bootstrap.py package --output 'E:\AirTOp_MCP\dist\AirTOp-Automation-SDK.zip'
 ```
 
 包保留源码、LICENSE、示例、测试和部署说明。软件、授权、机器配置和运行目录不随包分发。包应在被打包目录之外生成。

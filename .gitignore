@@ -42,3 +42,8 @@ tests/smoke_procedures.py
 .idea/
 .DS_Store
 Thumbs.db
+
+build/
+*.egg-info/
+*.whl
+.ruff_cache/

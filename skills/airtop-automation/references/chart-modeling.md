@@ -31,10 +31,9 @@ secondary-unit value is display information, not an additional bound.
 
 ## Final first and graph roles
 
-Apply these graph roles to arrivals only. Match each arrival to its approach
-at the published fix. For [SID and holding checks](terminal-airspace.md),
-verify turn geometry and direction independently. Subdividing a straight TF
-segment cannot reproduce a turn.
+These graph roles apply to arrivals only. For coursework first match the arrival and approach charts at the actual published fix. Follow [terminal-airspace.md](terminal-airspace.md) for separate SIDs, fitted turns, holding arrows and visual checks per direction. Never treat a straight TF subdivision as a fitted turn.
+
+Follow this user's AirTOp modeling convention before writing:
 
 1. Anchor the actual runway-contacting Final segment as solid, then work upstream
    across the whole graph to assign internal legs and connection directions.
@@ -46,7 +45,7 @@ segment cannot reproduce a turn.
    and constraint scope. It is not a published fix.
 
 These are user-specific AirTOp conventions, not universal chart symbols. The
-network builder checks an explicit partition into waypoint chains and direct
+network builder checks an explicit partition into waypoint chains and explicit
 connections; it does not solve every graph's solid/dashed assignment automatically.
 
 Each Final needs an internal solid segment with explicit coordinates and the
@@ -79,7 +78,7 @@ schemas; do not interchange them or add unsupported fields.
 - `plan_airspace_model`: explicit polygons, altitude limits in m, In/Out block
   membership and controllers. Checks do not prove complete 3D coverage, absence
   of overlaps/holes or regulatory suitability.
-- `plan_approach_network`: normal FlyBy waypoint chains with direct None
+- `plan_approach_network`: normal FlyBy waypoint chains with direct None or explicit Vectoring
   branch/merge connections. Preserve source mapping separately with the
   `source_description`; this schema does not carry the draft's evidence boxes.
   Review returned topology, Final contact checks, creation order and conflicts.
@@ -88,7 +87,7 @@ schemas; do not interchange them or add unsupported fields.
   an existing runway. Apply with `apply_procedure_plan`; its narrow limits remain
   distinct from the network interface.
 
-Missed approach, holding release, CF/CA/RF/FlyOver, vectoring/path stretching and
+Missed approach, holding release, CF/CA/RF/FlyOver, automatic vectoring geometry/path stretching and
 operational minima/weather/ATC decisions are not compiled by the normal-network
 builder. Retain them in the interpretation and state the unimplemented scope.
 

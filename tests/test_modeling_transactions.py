@@ -311,6 +311,20 @@ class ModelingTransactionTests(unittest.TestCase):
         self.assertIn("300m|", entry[table.columns.index("WaypointList")])
         self.assertNotIn("300m|300m", entry[table.columns.index("WaypointList")])
 
+    def test_vectoring_checks_both_legs_and_round_trips(self):
+        network = self.network()
+        edge = network["legs"][1]["successors"][0]
+        edge["vectoring"] = dict(from_transition_wpt="A",to_transition_wpt="F")
+        with self.assertRaisesRegex(ValueError,"Vectoring"):
+            self.service.plan_network(self.pid,network)
+        edge["vectoring"]["from_transition_wpt"]="G"
+        plan=self.service.plan_network(self.pid,network)["plan"]
+        self.service.apply(self.pid,plan["plan_id"])
+        table=Table(next((self.job/"data").rglob("ApproachLeg.csv")))
+        saved=parse_connections(table.find("ID","LEFT")[0][table.columns.index("ToLegList")])[0]
+        self.assertEqual((saved["manoeuvre"],saved["from_transition_wpt"],saved["to_transition_wpt"]),("Vectoring","G","F"))
+
+
     def test_network_dangling_cycle_and_missing_final_runway_are_rejected(self):
         network = self.network()
         network["legs"][0]["successors"][0]["leg_id"] = "MISSING"
