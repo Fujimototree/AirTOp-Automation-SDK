@@ -1,5 +1,9 @@
 # Traffic, experiments and evidence-based evaluation
 
+Use the [experiment workflow](course-experiment.md) for staged imports, runs
+and reporting. Keep AirportStatus delay metrics separate from differences
+between scheduled and observed event times.
+
 ## Bind traffic to the actual model
 
 Read `get_traffic_contract` and inspect actual objects. Import does not create

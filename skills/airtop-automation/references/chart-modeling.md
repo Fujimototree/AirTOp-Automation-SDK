@@ -31,7 +31,10 @@ secondary-unit value is display information, not an additional bound.
 
 ## Final first and graph roles
 
-Follow this user's AirTOp modeling convention before writing:
+Apply these graph roles to arrivals only. Match each arrival to its approach
+at the published fix. For [SID and holding checks](terminal-airspace.md),
+verify turn geometry and direction independently. Subdividing a straight TF
+segment cannot reproduce a turn.
 
 1. Anchor the actual runway-contacting Final segment as solid, then work upstream
    across the whole graph to assign internal legs and connection directions.

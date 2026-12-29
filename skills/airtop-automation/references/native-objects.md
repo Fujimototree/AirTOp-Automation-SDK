@@ -31,7 +31,11 @@ have ToLegList target ID plus 17 parameters. A B5 vendor sample has unconditiona
 None branches as consecutive 18-token comma records. WaypointList has waypoint
 plus altitude range, speed range and nominal altitude.
 
-Use the implemented connection adapter, not manual comma counting. These findings
+B5 sample tables contain both 17- and 18-token records. Inspect the target
+header and use `approach_encoding.parse_connections` for readback. The direct
+encoder writes `None` links and cannot preserve `Vectoring` connections.
+
+These findings
 do not prove every mode's behavior, B54 execution or another release's
 compatibility. Unknown condition syntax and special identifier encoding must not
 be guessed. Named condition references require actual condition objects.

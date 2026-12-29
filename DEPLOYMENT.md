@@ -48,6 +48,10 @@ doctor 只读取精确 release、默认表头和 Java `-version`，检查隔离�
 
 新电脑首先完成工具发现、独立样本项目创建、受支持的建模／流量写入、真实仿真和结果核对，再确认可用范围。不能拿本机的通过记录代替第二台电脑验收。
 
+## 加载技能
+
+将客户端的技能目录指向 [skills/airtop-automation](skills/airtop-automation/SKILL.md)，保留相邻的 `references/`。仅配置 stdio 不会自动加载技能。客户端没有技能发现机制时，在工作区指引中指定 `skills/airtop-automation/SKILL.md` 为 AirTOp 任务入口。
+
 ## 发布源文件包
 
 ```powershell

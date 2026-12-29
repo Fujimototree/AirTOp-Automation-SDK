@@ -50,6 +50,15 @@ python -m venv .venv
 | 流量计划与仿真 | `generate_traffic_schedule` · `plan_traffic_import` · `start_run` |
 | 实际起降事件与多场景比较 | `read_results` · `evaluate_run` · `compare_experiment` |
 
+## 单跑道方向建模
+
+| 阶段 | 主要检查项 |
+| --- | --- |
+| [空域与程序](skills/airtop-automation/references/terminal-airspace.md) | 按高度层检查扇区归属，逐条核对 SID，从 Final 反推进场分支，核对等待方向与跑道依赖 |
+| [流量与仿真](skills/airtop-automation/references/course-experiment.md) | 校验机号轮转和程序绑定，按运行号归档，区分实际起降、计划偏差与排序延误 |
+
+按阶段执行时指定终点，例如只生成 Polygon，不写入 SectorBlock。续接前先反读目标对象和工程修订，避免重复导入或运行。
+
 ## 支持范围
 
 - **2.3.29B5** 已验证部分建模、写入、流量和仿真流程。**2.3.29B54** 限离线字段检查和部分编辑，运行关闭。请使用独立工作副本，避免与图形界面同时保存同一工程。
